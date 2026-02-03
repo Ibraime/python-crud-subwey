@@ -5,8 +5,10 @@
 from Subwey.servicios.servicios_ingrediente import ServicioIngrediente
 from Subwey.backend.repositorio_ingrediente import RepositorioIngrediente
 
+from Subwey.frontend.menu_bocadillos import main_bocadillos 
+
 def mostrar_menu():
-    print("\n=== SUBWEY ===")
+    print("\n=== SUBWEY (ingredientes) ===")
     print("1. Registrar ingrediente")
     print("2. Consumir ingrediente")
     print("3. Reponer ingrediente")
@@ -61,7 +63,8 @@ def main():
                     print(ingredientes)
             # 6. Cambia al menú de bocadillos
             elif opcion == "6":
-                pass
+                print("Cambiando al menú de bocadillos...")
+                main_bocadillos() 
             # 12. Sale del menú finalizando el programa
             elif opcion == "7":
                 print("Saliendo del programa.")
