@@ -11,14 +11,14 @@ pip install -r requirements.txt
 cd ..
 ```
 
-## Ejecucion de pruebas
+## Ejecución de pruebas
 Desde la carpeta padre que contiene el paquete `Subwey/`:
 
 ```bash
 python -m unittest
 ```
 
-Tambien puedes ejecutar solo para un módulo concreto:
+También puedes ejecutar solo para un módulo concreto:
 
 Ejemplos:
 ```bash
@@ -28,7 +28,7 @@ python -m Subwey.tests.test_repositorio_ingrediente
 python -m Subwey.tests.test_repositorio_bocadillo
 ```
 
-## Que valida cada test
+## Qué valida cada test
 - `test_ingrediente.py`: validaciones de Ingrediente.
 - `test_bocadillo.py`: validaciones de Bocadillo y BocadilloPromocional.
 - `test_repositorio_ingrediente.py`: guardar, reponer, consumir, obtener, eliminar y listado en repositorio ingrediente.

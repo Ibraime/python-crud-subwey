@@ -1,7 +1,7 @@
-# Descripcion y alcance
+# Descripción y alcance
 
-## Descripcion funcional
-La aplicacion simula un restaurante de bocadillos personalizados con un menu de consola. Permite listar ingredientes, añadir nuevos, reponer stock y crear bocadillos con los ingredientes.
+## Descripción funcional
+La aplicación simula un restaurante de bocadillos personalizados con un menú de consola. Permite listar ingredientes, añadir nuevos, reponer stock y crear bocadillos con los ingredientes.
 
 ## Objetivos de la fase
 - Practicar la separacion por capas (presentation, application, domain, infrastructure).
@@ -12,7 +12,7 @@ La aplicacion simula un restaurante de bocadillos personalizados con un menu de 
 ## Alcance
 Incluye:
 - Menus de consola (`presentation/menu_ingredientes.py`), (`presentation/menu_bocadillo.py`).
-- Servicios de aplicacion (`application/servicios_ingrediente.py`), (`application/servicios_bocadillo.py`).
+- Servicios de aplicación (`application/servicios_ingrediente.py`), (`application/servicios_bocadillo.py`).
 - Entidades y reglas del dominio (`domain/ingrediente.py`, `domain/bocadillo.py`, `domain/usuario.py`).
 - Repositorio en memoria y datos iniciales (`infrastructure/`).
 - Tests de comprobacion por pasos (`tests/test_*.py`).

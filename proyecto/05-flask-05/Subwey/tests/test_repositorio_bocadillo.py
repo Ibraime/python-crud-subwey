@@ -1,5 +1,7 @@
-import unittest
+import os
 import sqlite3
+import tempfile
+import unittest
 
 from Subwey.infrastructure.repositorio_bocadillo import RepositorioBocadillo
 from Subwey.infrastructure.repositorio_ingrediente import RepositorioIngrediente
@@ -15,7 +17,10 @@ class TestRepositorioBocadillo(unittest.TestCase):
 
     def setUp(self):
         # BD en memoria (nunca toca disco)
-        self.conn = sqlite3.connect(":memory:")
+        # Fichero temporal: los repositorios abren su propia conexion en cada operacion
+        descriptor, self.db_path = tempfile.mkstemp(suffix=".db")
+        os.close(descriptor)
+        self.conn = sqlite3.connect(self.db_path)
         self.conn.execute("PRAGMA foreign_keys = ON")
 
         cursor = self.conn.cursor()
@@ -82,8 +87,8 @@ class TestRepositorioBocadillo(unittest.TestCase):
         self.conn.commit()
 
         # 👇 REPOS CON MISMA CONEXIÓN (CLAVE)
-        self.repo_ingrediente = RepositorioIngrediente(conn=self.conn)
-        self.repo_bocadillo = RepositorioBocadillo(conn=self.conn)
+        self.repo_ingrediente = RepositorioIngrediente(db_path=self.db_path)
+        self.repo_bocadillo = RepositorioBocadillo(db_path=self.db_path)
 
         self.tomate = self.repo_ingrediente.obtener_por_nombre("tomate")
         self.queso = self.repo_ingrediente.obtener_por_nombre("queso")
@@ -91,6 +96,7 @@ class TestRepositorioBocadillo(unittest.TestCase):
     def tearDown(self):
         # cerrar conexión (libera todo)
         self.conn.close()
+        os.remove(self.db_path)
 
     # TESTS
 

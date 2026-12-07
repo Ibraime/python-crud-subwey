@@ -1,6 +1,6 @@
 # Casos de uso
 
-Las opciones del menu de ingredientes son:
+Las opciones del menú de ingredientes son:
 
 1. Registrar ingrediente
 2. Consumir ingrediente
@@ -12,7 +12,7 @@ Las opciones del menu de ingredientes son:
 
 ## 1. Registrar ingrediente
 - Entrada: nombre, precio, stock.
-- Validaciones: nombre unico, precio > 0, cantidad > -1.
+- Validaciones: nombre único, precio > 0, cantidad > -1.
 
 ## 2. Consumir ingrediente
 - Entrada: nombre, cantidad.
@@ -46,7 +46,7 @@ Las opciones del menu de ingredientes son:
 
 ---
 
-Las opciones del menu de bocadillos son:
+Las opciones del menú de bocadillos son:
 
 1. Registrar bocadillo
 2. Modificar ingredientes del bocadillo
@@ -56,7 +56,7 @@ Las opciones del menu de bocadillos son:
 
 ## 1. Registrar bocadillo
 - Entrada: nombre, lista de ingredientes, autor, es promo o no (el % de descuento).
-- Validaciones: nombre unico, número de ingredientes distintos > 0.
+- Validaciones: nombre único, número de ingredientes distintos > 0.
 
 ## 2. Modificar ingredientes del bocadillo
 - Entrada: nombre, lista de ingredientes.

@@ -1,6 +1,6 @@
-# Documentacion de la fase 02 - Subwey
+# Documentación del proyecto Subwey
 
-Indice rapido:
+Índice rápido:
 - [DESCRIPCION_Y_ALCANCE.md](DESCRIPCION_Y_ALCANCE.md)
 - [EJECUCION.md](EJECUCION.md)
 - [ARQUITECTURA_POR_CAPAS.md](ARQUITECTURA_POR_CAPAS.md)
@@ -14,7 +14,7 @@ Indice rapido:
 ---
 ## Contenido sugerido
 
-Este indice enlaza la documentacion de la fase 02 (subwey por capas). Recomendacion de lectura:
+Este índice enlaza la documentación del proyecto. Recomendación de lectura:
 1. DESCRIPCION_Y_ALCANCE.md
 2. EJECUCION.md
 3. ARQUITECTURA_POR_CAPAS.md

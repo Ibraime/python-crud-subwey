@@ -1,7 +1,8 @@
 <!doctype html>
-<html>
+<html lang="es">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Subwey{% endblock %}</title>
 
     <style>
@@ -15,6 +16,8 @@
 
         .container {
             width: 750px;
+            max-width: calc(100% - 32px);
+            box-sizing: border-box;
             margin-top: 40px;
             background: white;
             padding: 25px;

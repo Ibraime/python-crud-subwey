@@ -163,6 +163,6 @@ proyecto/
   Implementa la lógica del programa, coordinando las operaciones entre el presentation e infrastructure.
 
 - **tests/**  
-  Para comprobar rapidamente que todo sigue funcionando, en caso de modificar algo por error
+  Para comprobar rápidamente que todo sigue funcionando, en caso de modificar algo por error
 
 ---

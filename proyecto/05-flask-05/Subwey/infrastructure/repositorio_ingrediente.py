@@ -91,10 +91,13 @@ class RepositorioIngrediente:
         conn = self._conectar()
 
         try:
-            conn.execute(
+            cursor = conn.execute(
                 "UPDATE ingredientes SET stock = stock + ? WHERE nombre = ?",
                 (cantidad, nombre),
             )
+            # Sin filas cambiadas: el ingrediente no existe
+            if cursor.rowcount == 0:
+                raise ValueError("Ingrediente no existe.")
             conn.commit()
 
         finally:

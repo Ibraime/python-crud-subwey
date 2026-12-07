@@ -178,6 +178,21 @@ class RepositorioBocadillo:
 
         return self.obtener_por_nombre(nuevo_nombre)
 
+    def modificar_ingredientes(self, nombre, ingredientes):
+        """
+        Cambia solo los ingredientes de un bocadillo; conserva su nombre, autor y descuento.
+
+        :param nombre: Nombre del bocadillo.
+        :param ingredientes: Nueva lista de ingredientes.
+        :return: Bocadillo actualizado.
+        """
+        boc = self.obtener_por_nombre(nombre)
+        if not boc:
+            raise ValueError("El bocadillo no existe.")
+
+        descuento = boc.descuento if boc.es_promocional() else None
+        return self.modificar(nombre, nombre, ingredientes, descuento=descuento)
+
     def listar(self):
         """
         Lista todos los bocadillos.

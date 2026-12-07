@@ -1,131 +1,70 @@
-# PROYECTO. Sistema de Bocadillos Personalizados tipo Subway
+# Subwey
 
-## Descripción general
+A small management app for a custom sandwich shop, built step by step during my Python course (2025-26): it starts as a console program with a layered architecture and ends as a **Flask** web app with a **SQLite** database, unit tests and a JSON API.
 
-El proyecto consiste en el diseño y desarrollo de un sistema para la gestión de una tienda de bocadillos personalizados,
-inspirada en el modelo de Subway, donde los clientes pueden crear bocadillos a partir de ingredientes a elección.
+The name is a play on "Subway"; it is not related to the real chain. The app's interface and its internal documentation are in Spanish.
 
-El sistema controla el stock y el precio de cada ingrediente, calcula el precio final del bocadillo, permite guardar
-combinaciones personalizadas y gestiona la cesta de la compra, clientes y valoraciones.
+<p>
+  <img src="docs/screenshots/sandwiches.jpg" alt="Sandwich list" width="420">
+  <img src="docs/screenshots/new-sandwich.jpg" alt="New sandwich form" width="420">
+</p>
 
----
+## What it does
 
-## Objetivos
+- **Ingredients:** create, view, restock, consume and delete ingredients with a price and a stock. Prices must be positive and the stock can't go below zero.
+- **Sandwiches:** create a sandwich by picking ingredients and an author; its price is the sum of its ingredients. A **promotional** sandwich (a subclass, `BocadilloPromocion`) has a percentage discount. Sandwiches can be edited (name, ingredients, author, discount) and deleted.
+- **Users:** create, edit and delete the users who author sandwiches. A user or ingredient that is still used by a sandwich can't be deleted.
+- **Web interface** with Flask blueprints and Jinja2 templates: forms with validation, a confirmation page before deleting, flash messages, custom 404 and 500 pages, and a `/ayuda` page listing every route.
+- **JSON API:** `GET /ingredientes/api`, `/bocadillos/api` and `/usuarios/api`, plus `/<name>` for a single item (404 with a JSON error if it doesn't exist).
+- **Console menu** that uses the same services and database as the web.
+- **Request logging** to `subwey.log`.
 
-### Objetivo general
-Desarrollar un sistema modular que permita gestionar la creación de bocadillos personalizados, el inventario de ingredientes,
-las compras de clientes y la valoración de productos.
+<p>
+  <img src="docs/screenshots/ingredients.jpg" alt="Ingredient list" width="420">
+  <img src="docs/screenshots/mobile.jpg" alt="Phone view" width="190">
+</p>
 
-### Objetivos específicos
+## Architecture
 
-- Gestionar ingredientes con stock y precio.
-- Permitir la creación de bocadillos personalizados.
-- Calcular el precio final según los ingredientes seleccionados.
-- Gestionar clientes y su historial de compras.
-- Implementar una cesta de la compra.
-- Guardar combinaciones personalizadas de bocadillos.
-- Permitir valoraciones y reseñas de bocadillos.
+The final version ([`proyecto/05-flask-05/`](proyecto/05-flask-05)) is split in four layers:
 
----
+| Layer | Content |
+|---|---|
+| `domain/` | Entities with validation in their properties: `Ingrediente`, `Bocadillo`, `BocadilloPromocion` (inherits from `Bocadillo` and overrides the price), `Usuario` |
+| `application/` | Services with the use cases, independent of how data is stored |
+| `infrastructure/` | SQLite repositories and domain exceptions (`IngredienteDuplicadoError`, `IngredienteEnUsoError`…): database `IntegrityError`s are translated into domain errors |
+| `presentation/` | Flask app (routes, templates) and the console menus |
 
-## Entidades principales
+**Database:** four tables (`ingredientes`, `usuarios`, `bocadillos` and the join table `bocadillo_ingredientes`) with foreign keys enabled, `CHECK` constraints on price and stock, and a column that tells normal and promotional sandwiches apart. All queries are parameterised.
 
-### Ingredientes
-- id
-- nombre
-- precio
-- stock
+**Tests:** 48 `unittest` tests for the entities and the repositories (each repository test runs against its own temporary database), with coverage reports.
 
-### Bocadillos (tacos, croissant, hamburguesas)
-- id
-- nombre
-- tipo de pan
-- imagen (elegir entre unas por defecto)
-- lista de ingredientes
-- precio total
-- creador (cliente)
-- valoraciones
+## How it evolved
 
-### Clientes
-- id
-- nombre
-- password
-- saldo
-- historial de pedidos
+Each stage of the course is kept in its own folder, so the whole progression can be followed:
 
-### Cesta de la compra
-- id
-- cliente
-- bocadillos añadidos
-- precio total
+| Folder | Stage |
+|---|---|
+| [`01-capas`](proyecto/01-capas) | Console app split into layers, data in memory |
+| [`02-documentando`](proyecto/02-documentando) | Docstrings, domain model, use cases and business rules |
+| [`03-testing`](proyecto/03-testing) | Unit tests and coverage |
+| [`04-sqlite`](proyecto/04-sqlite) | SQLite persistence and repository tests |
+| [`05-flask-01`](proyecto/05-flask-01) … [`05-flask-05`](proyecto/05-flask-05) | Flask: routes, error handlers and logging, Jinja2 templates, forms, flash messages and JSON API |
 
-### Valoraciones
-- id
-- cliente
-- bocadillo
-- recomendado (si-no)
-- puntuación (1-5)
-- comentario
-- fecha
+The teacher's reviews of every stage (all graded 10/10 in the end) are in [`docs/course-reviews/`](docs/course-reviews), in Spanish.
 
-### Ofertas (Más adelante)
-- id
-- nombre
-- imagen
-- descripcion
-- lista de bocadillos
-- precio total
+## Running it
 
----
+With Python (tested with 3.13), from the final version's folder:
 
-## Funcionalidades principales
+```powershell
+cd proyecto/05-flask-05
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r Subwey/requirements.txt
+python crear_bd.py                  # creates subwey.db with sample data
+python -m Subwey.presentation.app   # web app on http://127.0.0.1:5000
+python -m unittest                  # tests
+```
 
-### Gestión de ingredientes
-- Alta, baja y modificación de ingredientes.
-- Actualizar el stock automaticamente al realizar compras.
-- Bloqueo de ingredientes sin stock.
-
-### Creación de bocadillos
-- Selección guiada de ingredientes.
-- Validación de disponibilidad.
-- Cálculo automático del precio final.
-- Guardado de combinaciones personalizadas.
-
-### Cesta y compra
-- Añadir y eliminar bocadillos de la cesta.
-- Visualización del precio total.
-- Confirmación de compra.
-- Actualización de stock tras el pago.
-
-### Clientes
-- Registro y autenticación.
-- Historial de pedidos.
-- Acceso a bocadillos personalizados guardados.
-
-### Valoraciones
-- Valorar bocadillos comprados.
-- Mostrar puntuaciones medias.
-- Opiniones visibles para otros clientes.
-
----
-
-## Reglas de negocio
-
-- No se pueden comprar bocadillos con ingredientes sin stock.
-- El precio del bocadillo es la suma de sus ingredientes.
-- Solo clientes registrados pueden valorar.
-
----
-
-## Alcance del proyecto
-
-### Incluye
-- Gestión completa de bocadillos personalizados.
-- Control de inventario y precios.
-- Sistema de compra con cesta.
-- Valoraciones de clientes.
-
-### No incluye
-- Pasarelas de pago reales.
-- Gestión avanzada de usuarios con roles.
-- Envíos a domicilio.
+The app runs with Flask's debug mode on, which is meant for local development only.

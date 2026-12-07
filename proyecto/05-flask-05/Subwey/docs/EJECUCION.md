@@ -1,4 +1,4 @@
-# Ejecucion
+# Ejecución
 
 ## Requisitos
 - Python 3.10+.
@@ -71,7 +71,7 @@ python -m coverage run -m unittest
 python -m coverage report
 ```
 
-## Flujo rapido de ejemplo
+## Flujo rápido de ejemplo
 1. Opcion 6: Menú bocadillos.
 2. Opcion 1: Registrar bocadillo.
 3. Opcion 4: Listar bocadillos.

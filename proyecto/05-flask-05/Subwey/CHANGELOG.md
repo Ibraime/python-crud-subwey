@@ -113,7 +113,7 @@ Versión disponible en la subcarpeta `03-testing`
 
 ### Changed
 - README.md actualizado con flujo de entorno virtual para preparar y ejecutar el proyecto.
-- docs/EJECUCION.md actualizado con pasos de preparacion del entorno y ejecucion.
+- docs/EJECUCION.md actualizado con pasos de preparación del entorno y ejecución.
 
 ### Removed
 - Tests por pasos en la raiz del paquete (test_*.py) reemplazados por la estructura de pruebas en tests/.

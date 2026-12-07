@@ -1,5 +1,7 @@
-import unittest
+import os
 import sqlite3
+import tempfile
+import unittest
 from Subwey.infrastructure.repositorio_ingrediente import RepositorioIngrediente
 from Subwey.infrastructure.errores import IngredienteDuplicadoError
 
@@ -8,7 +10,10 @@ class TestRepositorioIngrediente(unittest.TestCase):
     # El repositorio crea este ingrediente por defecto "tomate":Ingrediente("tomate", 3, 20)
 
     def setUp(self):
-        self.conn = sqlite3.connect(":memory:")
+        # Fichero temporal: los repositorios abren su propia conexion en cada operacion
+        descriptor, self.db_path = tempfile.mkstemp(suffix=".db")
+        os.close(descriptor)
+        self.conn = sqlite3.connect(self.db_path)
         self.conn.execute("PRAGMA foreign_keys = ON")
 
         # Crear tabla ingredientes
@@ -33,10 +38,11 @@ class TestRepositorioIngrediente(unittest.TestCase):
         self.conn.commit()
 
         # Repositorio usando conexión compartida
-        self.repo = RepositorioIngrediente(conn=self.conn)
+        self.repo = RepositorioIngrediente(db_path=self.db_path)
 
     def tearDown(self):
         self.conn.close()
+        os.remove(self.db_path)
 
     # Test obtener_por_nombre
 
